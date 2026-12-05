@@ -196,7 +196,7 @@
   "worker_graphics_low": false,
   "worker_render_size": "",
   "worker_window_size": "1024x768",
-  "win_gold_reward": 250,
+  "win_gold_reward": 50,
   "wreck_defer_seconds": 0.6,
   "wreck_detach_after_swap": false,
   "wreck_detach_filter": false,

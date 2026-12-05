@@ -10933,18 +10933,19 @@ def _offh_build_and_schedule_battle_results(player, forced_winner=None, finish_r
 			# flat amounts (35 + 8/tier base, +35 for surviving, up to +110 for battle time,
 			# 24 per spotted and 14 per damaged tank), so at low tiers a 154-damage win
 			# came out at ~1000 XP. Per-HP damage XP falls with tier because low-tier tanks
-			# have little HP: one tank's worth of damage plus the kill is ~140 XP at tier 1-2,
-			# ~230 at tier 5, and a 1500-damage two-kill tier 8 game ~600 (before the win
-			# bonus). Targets: average low-tier win ~150-250, good tier-8 win ~900.
+			# have little HP: one tank's worth of damage plus the kill is ~210 XP at tier 1-2,
+			# ~345 at tier 5, and a 1500-damage two-kill tier 8 game ~900 (before the win
+			# bonus). Targets: average low-tier win ~225-375, good tier-8 win ~1350.
+			# (All coefficients raised 50 % over the first rework, which played too stingy.)
 			_t_f = float(max(1, _vt_lvl))
-			_dmg_rate = 0.20 + 0.45 / _t_f
+			_dmg_rate = 0.30 + 0.675 / _t_f
 			_raw_xp = (
-				5.0 + 2.0 * _t_f +
+				7.5 + 3.0 * _t_f +
 				_v_dmg * _dmg_rate +
 				_v_ass * _dmg_rate * 0.5 +
-				_v_kls * (20.0 + 4.0 * _t_f) +
-				_v_spt * (4.0 + 2.0 * _t_f) +
-				_v_cap * 1.5 + _v_dcp * 2.0)
+				_v_kls * (30.0 + 6.0 * _t_f) +
+				_v_spt * (6.0 + 3.0 * _t_f) +
+				_v_cap * 2.25 + _v_dcp * 3.0)
 			_raw_xp *= _xp_mult
 			if _v_win:
 				_raw_xp *= 1.50
