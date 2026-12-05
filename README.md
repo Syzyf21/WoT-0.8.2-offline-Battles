@@ -1,138 +1,88 @@
-# World of Tanks 0.8.2 — Offline Battles 2.0
+# World of Tanks 0.8.2 — Offline Battles
 
-🇺🇸EN:
-**Offline Battles 2.0** is a major update to the standalone offline modification for **World of Tanks 0.8.2** ([fr3asikx/WoT-0.8.2-offline-Battles](https://github.com/fr3asikx/WoT-0.8.2-offline-Battles)). Play full 15v15 battles against tactical AI bots and enjoy the complete 0.8.2 garage experience locally on your PC without an internet connection or external server.
+Play full 15v15 battles against tactical AI bots with the complete 0.8.2 garage, offline on your own PC, with no internet connection or server needed.
 
-**DOWNLOAD RELEASE FROM HERE (СКАЧАТЬ ГОТОВЫЙ БИЛД ЗДЕСЬ): https://github.com/fr3asikx/WoT-0.8.2-offline-Battles/releases/tag/release**
+Based on [fr3asikx/WoT-0.8.2-offline-Battles](https://github.com/fr3asikx/WoT-0.8.2-offline-Battles) (Offline Battles 2.0 / 2.1 beta). This update fixes the garage economy, crews, medals and service record so they work like the real 0.8.2 servers.
 
-## Key Features in 2.0
+**Download:** get the latest `res_mods` zip from the [Releases](../../releases) page. The repository itself is source code.
 
-* **Full Offline Garage & Progression**: Buy, sell, and research vehicles across all 6 nations of patch 0.8.2, mount modules, equipment, consumables, and camouflage, train crew members, and track service record statistics and medals with persistent local profiles.
-* **Map & team selection in the hangar** Buttons next to the Battle! button let you pick any of the 33 classic maps, switch between Standard Battle / Assault / Encounter, and cycle team size — *15×15, 12×12, 10×10, 7×7, 5×5, 3×3, 1×1*.
-* **Unified Tactical Bot AI**:
-  * All bots deploy in top configurations and operate on a unified Hardmode tactical AI foundation.
-  * Class-based flank distribution (heavies push city and brawl corridors, mediums and lights flank and spot, TDs hold support lines, SPGs provide indirect fire).
-  * Enemy reload & gun-line awareness, cover peeking, hull angling, track-assist targeting, low-HP focus fire, and coordinated base defense when the friendly cap circle is threatened.
-  * Smooth hill climbing on steep mountain maps (*Dragon Ridge*, *Westfield*, *El Halluf*, *Abbey*) and navigation through destructible obstacles.
-* **Native bot physics** Every bot runs on its own WGVehiclePhysics2 + WGVehicleFilter2 native physics body the same engine the stock client uses for the player vehicle. Tanks actually push against terrain, slide on slopes, and react to collisions instead of floating through them.
-* **Prebaked navigation graphs for all 33 maps** Pathfinding is built on precomputed navigation meshes with real terrain heights, water/cliff hazard marking, and 3D mountain occlusion checks. Bots find routes around buildings and ridgelines rather than trying to drive through them.
-* **RU / EN Localization**: Automatic client language detection.
-* **Battle replay recording** Every battle saves a standard `.wotreplay` file you can watch back or share.
-* **Random battle atmosphere, 2012 style** Over 1,000 era-accurate RU/EU nicknames, dynamic in-battle chat with tactical callouts, and the **Ace Bot Hall of Fame** - the mod's developers, consultants, and CBT testers drive their signature tanks alongside you.
-* **RU / EN localization** Language is picked automatically based on your client locale.
+## Installation
 
-### Installation
+1. Get a clean **World of Tanks 0.8.2** client ([wot-offline.com](https://dl.wot-offline.com/World-of-tanks-pre1.0/0.8.02)).
+2. Download the release zip and extract it into your game's `res_mods` folder.
+3. Run `WorldOfTanks.exe`, enter any nickname and click **Login**.
+4. Use the buttons next to **Battle!** to pick a map, mode and team size.
 
-1. Get a clean **World of Tanks 0.8.2** client (available at [wot-offline.com](https://dl.wot-offline.com/World-of-tanks-pre1.0/0.8.02)).
-2. Download `Offline_Battles_2.0_release.zip` from the **Releases** page.
-3. Extract into your WoT folder 'res_mods'.
-4. Run `WorldOfTanks.exe`, enter any nickname on the login screen, and click **Login**.
-5. Use the buttons next to **Battle!** in the garage header to select a map, mode, and team size, then go fight.
+Your profiles and saves are kept in `<game folder>/offhangar_user/`, outside `res_mods`, so updating the mod never touches them.
 
-### Credits
+## Features
 
-**`kistoprav`** — creator & developer of Offline Battles 2.0
+- **Offline garage and progression:** buy, sell and research vehicles from all 6 nations, fit modules, equipment, consumables and camouflage, and keep everything in persistent local profiles.
+- **Map and team selection:** all 33 classic maps, Standard / Assault / Encounter, team sizes from 15×15 to 1×1.
+- **Tactical bot AI:** bots spread out by class, are aware of reloads, peek from cover, angle their hulls and defend the base.
+- **Native bot physics:** every bot runs on the same physics as the player's vehicle.
+- **Prebaked navigation** for all 33 maps.
+- **Battle replays:** every battle saves a standard `.wotreplay`.
+- **RU / EN** language, picked automatically from the game client.
 
-**[`fr3asikx`](https://github.com/fr3asikx/WoT-0.8.2-offline-Battles)** — creator of the WoT-0.8.2-offline-Battles repository and the **Lead Developer** 0.8.2 offline mod, for consultations and collaboration throughout the project
+## What's new in this fork
 
-**[`pengw0048`](https://github.com/pengw0048/wot-offline-battles)** — author of wot-offline-battles, for research and consultations on bot physics and navigation
+**Economy**
+- Premium Account works. It shows in the garage and gives +50% XP and credits; it used to be granted to everyone for free.
+- Ammo resupply is charged at real shop prices.
+- Auto-resupply and auto-equip follow the per-vehicle toggles. Fired shells and used consumables are taken out of the tank and refilled only when the toggle is on.
+- The Maintenance window and the consumable slots charge for what you buy, using shells and consumables from the depot first.
 
-**`Sudo` (`sudo ./god`) & `Arrofur`** — developers of OFFHANGAR 2.0 for modern WoT versions. Big thanks for their help, `Arrofur`'s testing sessions, and the bot system that inspired a lot of the AI work here
+**XP and crews**
+- The XP formula has been reworked: XP now comes mostly from damage and kills instead of large flat bonuses.
+- The daily first-victory ×2 bonus works for every vehicle, including the ×2 marker in the garage carousel.
+- Crews earn battle XP. Accelerated crew training works for elite vehicles.
+- New skills need 100% main role and must be trained with battle XP. Retraining costs the real 0.8.2 prices: 50% of skill XP kept for free, 75% for 20,000 credits, 100% for 200 gold.
 
-**`FireToG`** — developer of the 0.9.3 Offline Mod, CBT tester. Thanks for testing early builds, sharing code, and the honest feedback
+**Battles**
+- If you leave a battle early, your tank stays in it, locked as "in battle", until the battle ends. The rest of the battle is estimated from what each team has left, and results and rewards arrive only then, as on the real servers. A tank left alive counts as destroyed.
+- Aiming: a small mouse movement no longer resets your aim completely. Turret speed is measured over 0.1 s, as in the stock client.
+- Medals use the real 0.8.2 medal list and award conditions. Before, players received unrelated medals such as Carius for things they never did.
 
-**CBT testers:**
-- **[`KorbenDallas` (Mikhail WoT)](https://www.youtube.com/watch?v=lzVvsMd0g8g)** — WoT offline mods blogger/streamer
-- **`AnatoliKarpov`** — private server developer, community admin
-- **`Brigadier`** — community moderator/admin
+**Service Record**
+- The Service Record works: totals, per-vehicle statistics, mark of mastery, medals and Battle Hero awards.
 
-**[WoT Offline Center](https://wot-offline.global/) community** — for the support and feature requests that shaped a lot of what ended up in this release!
+## Configuration
 
-**[SigmaTel71](https://github.com/SigmaTel71/mod_offhangar_legacy)**, **`DrWeb7_1`**, **`goofy67`** — for the original `mod_offhangar_legacy` foundation
+Settings are in `res_mods/0.8.2/scripts/client/gui/mods/offhangar/config_defaults.json`. To keep your own settings across updates, put the options you change in `<game folder>/offhangar_user/config.json`, which overrides the defaults. Restart the game after changing anything.
 
-And a very personal thank you to **my wife** - for a month of patience, care, and putting up with me disappearing into this project every evening ❤️.
+| Option | Default | Effect |
+|---|---|---|
+| `xp_multiplier` | `1.0` | Scales battle XP, and with it free XP and crew XP. |
+| `credits_multiplier` | `1.0` | Scales battle credits. Repair and ammo costs are not affected. |
+| `daily_xp_factor` | `2` | First-victory-of-the-day XP multiplier. |
+| `daily_xp_reset_hour` | `4` | Local hour at which the daily bonus resets. |
+| `deferred_battle_end` | `true` | `true`: leaving a battle locks the tank until the battle ends. `false`: leaving ends the battle at once. |
+| `win_gold_reward` | `50` | Gold awarded for each victory. |
 
-## License
-This project includes code from [mod_offhangar_legacy](https://github.com/SigmaTel71/mod_offhangar_legacy) by SigmaTel71. 
-Both that project and this project are licensed under the GNU General Public License v3.0 (GPLv3). See the [LICENSE](LICENSE) file for details.
+## Repository layout
 
-## Legal Disclaimer & License
+| Repository | Installed to (`res_mods/0.8.2/scripts/client/…`) |
+|---|---|
+| `offhangar/` | `gui/mods/offhangar/` |
+| `client_bootstrap/CameraNode.py`, `OfflineEntity.py` | `CameraNode.py`, `OfflineEntity.py` |
+| `client_bootstrap/gui/mods/mod_offhangar.py` | `gui/mods/mod_offhangar.py` |
+| `src_c/` | C source of the native modules (`offh_mt.pyd`) |
 
-This project is a non-commercial modification for the classic version of World of Tanks 0.8.2, created strictly for educational and research purposes. This repository contains only modification scripts and does not include any original game executables or protected game assets. All rights to the "World of Tanks" trademark and game assets belong to Wargaming.net and/or Lesta Games.
+The game loads the mod through `CameraNode.py`, which imports every `gui/mods/mod_*.py` at startup.
 
-## 🇷🇺 RU
+## Credits
 
-**Offline Battles 2.0 (release)** — масштабное обновление оффлайн-мода для классического клиента **World of Tanks 0.8.2** (на базе [fr3asikx/WoT-0.8.2-offline-Battles](https://github.com/fr3asikx/WoT-0.8.2-offline-Battles)).
+**`kistoprav`**: creator and developer of Offline Battles 2.0.
+**[`fr3asikx`](https://github.com/fr3asikx/WoT-0.8.2-offline-Battles)**: creator of the WoT-0.8.2-offline-Battles repository and lead developer of the 0.8.2 offline mod.
+**`Syzyf21`**: economy, crew, medal and service record fixes in this update.
+**[`pengw0048`](https://github.com/pengw0048/wot-offline-battles)**: research on bot physics and navigation.
+**`Sudo` & `Arrofur`** (OFFHANGAR 2.0) and **`FireToG`** (0.9.3 Offline Mod): help, code and testing.
+**CBT testers:** `KorbenDallas`, `AnatoliKarpov`, `Brigadier`. Thanks also to the **[WoT Offline Center](https://wot-offline.global/)** community.
+**[SigmaTel71](https://github.com/SigmaTel71/mod_offhangar_legacy)**, **`DrWeb7_1`**, **`goofy67`**: the original `mod_offhangar_legacy` foundation.
 
-Полноценные бои 15×15 с тактическими ботами, рабочий ангар с прогрессией и сохранениями профиля — всё без интернета и стороннего сервера.
+## License and disclaimer
 
----
+Licensed under **GPLv3** (see [LICENSE](LICENSE)). Includes code from [mod_offhangar_legacy](https://github.com/SigmaTel71/mod_offhangar_legacy) by SigmaTel71.
 
-### Что в версии 2.0
-
-* **Полноценный оффлайн-ангар** Покупка и продажа техники всех 6 наций патча 0.8.2, исследование веток и модулей, установка оборудования, снаряжения, камуфляжей. Обучение экипажа, казарма, склад, достижения и статистика — всё сохраняется локально между сессиями.
-
-* **Выбор карты и формата прямо в ангаре** Кнопки рядом с **«В бой!»** позволяют выбрать любую из **33 классических карт**, переключить режим (**Стандартный бой / Штурм / Встречный бой**) и формат команды: `15×15`, `12×12`, `10×10`, `7×7`, `5×5`, `3×3`, `1×1`.
-
-* **Нативная физика ботов** Каждый бот работает на собственном физическом теле `WGVehiclePhysics2 + WGVehicleFilter2` - том самом движке, который клиент использует для танка игрока. Боты по-настоящему упираются в рельеф, съезжают на склонах и реагируют на столкновения.
-
-* **Запечённые навигационные графы для всех 33 карт** Маршруты строятся по предрасчитанным сеткам с реальными высотами рельефа, разметкой воды и обрывов, и проверкой блокировки горных хребтов в 3D. Боты объезжают здания и скалы — а не пытаются сквозь них проехать.
-
-**Тактический ИИ ботов — хардмод**
-Все боты выходят в бой в полной топовой комплектации:
-- Распределение по направлениям по классу: ТТ продавливают тяжёлые коридоры, СТ и ЛТ работают по флангам и свету, ПТ занимают позиции поддержки, САУ стреляют с закрытых позиций
-- Оценка КД и направления орудия противника перед выкатом, игра от укрытий, ромбование, сбитие гусениц
-- Фокус шотных целей, своевременный возврат на сброс захвата своей базы
-- Уверенное прохождение затяжных подъёмов («Хребет Дракона», «Вестфилд», «Эль-Халлуф», «Монастырь») без застреваний и полётов в воду
-
-* **Запись реплеев** Каждый бой сохраняется в стандартный `.wotreplay` — можно пересмотреть или поделиться.
-
-* **Стабильные многобоевые сессии**
-Память боевого пространства корректно освобождается между боями — нет вылетов и зависаний при переходе во второй и третий бой подряд.
-
-* **Атмосфера рандома 2012-го** Более 1000 аутентичных RU/EU никнеймов эпохи, живой боевой чат с тактическими командами и **Зал славы ботов-асов** - в боях на своих любимых танках встречаются разработчики, консультанты и тестеры мода.
-
-* **Локализация RU / EN** Язык определяется автоматически по настройкам клиента.
-
----
-
-### Установка и запуск
-
-1. Скачайте чистый клиент **World of Tanks 0.8.2** (например, с [wot-offline.com](https://dl.wot-offline.com/World-of-tanks-pre1.0/0.8.02)).
-2. Скачайте `Offline_Battles_2.0_release.zip` из раздела **Releases**.
-3. Распакуйте архив в корневую папку игры WoT `res_mods` из архива.
-4. Запустите `WorldOfTanks.exe`, введите любой никнейм и нажмите **«Войти»**.
-5. Кнопками рядом с **«В бой!»** выберите карту, режим и формат команды — и в бой.
-
----
-
-### Благодарности
-
-**`kistoprav`** — автор и разработчик Offline Battles 2.0
-
-**[`fr3asikx`](https://github.com/fr3asikx/WoT-0.8.2-offline-Battles)** — создатель репозитория WoT-0.8.2-offline-Battles и главный разработчик оффлайн мода для 0.8.2, за консультации и совместное развитие проекта
-
-**[`pengw0048`](https://github.com/pengw0048/wot-offline-battles)** — автор wot-offline-battles, за исследования физики и навигации ботов
-
-**`Sudo` (`sudo ./god`) и `Arrofur`** — разработчики OFFHANGAR 2.0 для современных версий WoT. Огромное спасибо за помощь, тесты от `Arrofur` и за их систему ботов, которая многое определила в нашем AI
-
-**`FireToG`** — разработчик оффлайн-мода для 0.9.3, тестер ЗБТ. За тестирование ранних сборок, обмен наработками и честную обратную связь
-
-**Команда ЗБТ-тестеров:**
-- **[`KorbenDallas` (Михаил WoT)](https://www.youtube.com/watch?v=lzVvsMd0g8g)** — блогер по оффлайн-модам WoT
-- **`AnatoliKarpov`** — разработчик приватного сервера, администратор сообщества
-- **`Brigadier`** — администратор и модератор сообщества
-
-**Сообществу [WoT Offline Center](https://wot-offline.global/)** — за поддержку и идеи, которые просили реализовать за всё время разработки. Без всех вас этого мода бы не было!
-
-**[SigmaTel71](https://github.com/SigmaTel71/mod_offhangar_legacy)**, **`DrWeb7_1`**, **`goofy67`** — за классическое наследие `mod_offhangar_legacy` и архивные материалы
-
-И отдельно - **любимой Жене**: за месяц терпения, заботы и за то, что не выгнала, пока я пропадал в этом проекте каждый вечер ❤️.
-
----
-
-### Лицензия и правовая информация
-
-Проект включает код из [mod_offhangar_legacy](https://github.com/SigmaTel71/mod_offhangar_legacy) (автор SigmaTel71). Оба проекта распространяются под **GNU General Public License v3.0 (GPLv3)**.
-
-Это некоммерческая модификация классической версии 0.8.2, созданная в исследовательских и архивных целях. Репозиторий содержит только скрипты модификации — без оригинальных исполняемых файлов и защищённых ресурсов игры. Все права на «World of Tanks» принадлежат Wargaming.net и/или Lesta Games.
+This is a non-commercial modification of the classic World of Tanks 0.8.2 client, made for educational and research purposes. The repository contains only mod scripts and no game executables or protected game assets. "World of Tanks" and all game assets belong to Wargaming.net and/or Lesta Games.
